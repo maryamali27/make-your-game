@@ -4,7 +4,8 @@ class Game {
         this.player = document.getElementById('player');
         this.pauseMenu = document.getElementById('pause-menu');
         this.gameOver = document.getElementById('game-over');
-        
+        this.winMessage = document.getElementById('win-message');
+
         this.state = {
             playerX: window.innerWidth / 2,
             playerY: window.innerHeight - 100,
@@ -14,9 +15,11 @@ class Game {
             lives: 3,
             isPaused: false,
             isGameOver: false,
+            isGameWon: false,
             timeRemaining: 60,
             lastSpawn: 0,
-            spawnInterval: 1000,
+            spawnInterval: 1500, // يبدأ الوقت بين الظهور أكبر
+            difficultyLevel: 1, // مستوى الصعوبة الابتدائي
             containers: [
                 { type: 'red', current: 0, required: 5, color: '#ff0000', stack: [] },
                 { type: 'blue', current: 0, required: 5, color: '#0000ff', stack: [] },
@@ -40,22 +43,6 @@ class Game {
         document.addEventListener('keyup', (e) => {
             this.state.keys.delete(e.key);
         });
-
-        document.addEventListener('mousemove', (e) => {
-            if (!this.state.isPaused && !this.state.isGameOver) {
-                this.state.playerX = e.clientX;
-                this.state.playerY = e.clientY;
-            }
-        });
-
-        document.addEventListener('touchmove', (e) => {
-            if (!this.state.isPaused && !this.state.isGameOver) {
-                e.preventDefault();
-                const touch = e.touches[0];
-                this.state.playerX = touch.clientX;
-                this.state.playerY = touch.clientY;
-            }
-        }, { passive: false });
 
         window.addEventListener('resize', () => {
             this.handleResize();
@@ -104,7 +91,7 @@ class Game {
             element: item,
             x: Math.random() * (window.innerWidth - 20),
             y: -20,
-            speed: 200,
+            speed: 200 + this.state.difficultyLevel * 50, // زيادة السرعة مع مستوى الصعوبة
             type: container.type,
             color: container.color
         };
@@ -130,7 +117,7 @@ class Game {
 
     startGame() {
         this.timer = setInterval(() => {
-            if (!this.state.isPaused && !this.state.isGameOver) {
+            if (!this.state.isPaused && !this.state.isGameOver && !this.state.isGameWon) {
                 this.state.timeRemaining--;
                 if (this.state.timeRemaining <= 0) this.endGame();
             }
@@ -141,7 +128,7 @@ class Game {
     }
 
     gameLoop(timestamp) {
-        if (this.state.isGameOver) return;
+        if (this.state.isGameOver || this.state.isGameWon) return;
 
         const deltaTime = (timestamp - this.lastTime) / 1000;
         this.lastTime = timestamp;
@@ -154,6 +141,11 @@ class Game {
 
             this.update(deltaTime);
             this.render();
+
+            // زيادة الصعوبة بعد مرور 10 ثوانٍ
+            if (this.state.timeRemaining % 10 === 0 && this.state.timeRemaining !== 60) {
+                this.increaseDifficulty();
+            }
         }
 
         requestAnimationFrame(this.gameLoop.bind(this));
@@ -203,6 +195,11 @@ class Game {
                     container.current++;
                     this.state.score += 10;
                     this.updateContainers();
+
+                    // تحقق من الفوز
+                    if (this.checkWin()) {
+                        this.winGame();
+                    }
                 }
                 this.state.items.splice(i, 1);
             } else if (item.y > window.innerHeight) {
@@ -250,6 +247,23 @@ class Game {
         this.gameOver.style.display = 'block';
     }
 
+    winGame() {
+        this.state.isGameWon = true;
+        clearInterval(this.timer);
+        this.winMessage.style.display = 'block';
+    }
+
+    increaseDifficulty() {
+        if (this.state.difficultyLevel < 5) {
+            this.state.difficultyLevel++;
+            this.state.spawnInterval -= 100; // تقليل الوقت بين الظهور
+        }
+    }
+
+    checkWin() {
+        return this.state.containers.every(container => container.current >= container.required);
+    }
+
     restart() {
         this.state.items.forEach(item => item.element.remove());
         this.state.containers.forEach(container => {
@@ -265,9 +279,11 @@ class Game {
             lives: 3,
             isPaused: false,
             isGameOver: false,
+            isGameWon: false,
             timeRemaining: 60,
             lastSpawn: 0,
-            spawnInterval: 1000,
+            spawnInterval: 1500,
+            difficultyLevel: 1,
             containers: [
                 { type: 'red', current: 0, required: 5, color: '#ff0000', stack: [] },
                 { type: 'blue', current: 0, required: 5, color: '#0000ff', stack: [] },
@@ -275,14 +291,10 @@ class Game {
             ],
             keys: new Set()
         };
-
-        this.pauseMenu.style.display = 'none';
-        this.gameOver.style.display = 'none';
+        
         this.createContainers();
-        this.updateScoreBoard();
         this.startGame();
     }
 }
 
-// Start the game when the page loads
-window.onload = () => new Game(); 
+new Game();
