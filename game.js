@@ -18,8 +18,8 @@ class Game {
             isGameWon: false,
             timeRemaining: 60,
             lastSpawn: 0,
-            spawnInterval: 1500, // يبدأ الوقت بين الظهور أكبر
-            difficultyLevel: 1, // مستوى الصعوبة الابتدائي
+            spawnInterval: 1500, // The time between spawns starts larger
+            difficultyLevel: 1, // Initial difficulty level
             containers: [
                 { type: 'red', current: 0, required: 5, color: '#ff0000', stack: [] },
                 { type: 'blue', current: 0, required: 5, color: '#0000ff', stack: [] },
@@ -91,7 +91,7 @@ class Game {
             element: item,
             x: Math.random() * (window.innerWidth - 20),
             y: -20,
-            speed: 200 + this.state.difficultyLevel * 50, // زيادة السرعة مع مستوى الصعوبة
+            speed: 200 + this.state.difficultyLevel * 50, // Speed increases with difficulty level
             type: container.type,
             color: container.color
         };
@@ -142,7 +142,7 @@ class Game {
             this.update(deltaTime);
             this.render();
 
-            // زيادة الصعوبة بعد مرور 10 ثوانٍ
+            // Increase difficulty after 10 seconds
             if (this.state.timeRemaining % 10 === 0 && this.state.timeRemaining !== 60) {
                 this.increaseDifficulty();
             }
@@ -196,7 +196,7 @@ class Game {
                     this.state.score += 10;
                     this.updateContainers();
 
-                    // تحقق من الفوز
+                    // Check for win
                     if (this.checkWin()) {
                         this.winGame();
                     }
@@ -256,7 +256,7 @@ class Game {
     increaseDifficulty() {
         if (this.state.difficultyLevel < 5) {
             this.state.difficultyLevel++;
-            this.state.spawnInterval -= 100; // تقليل الوقت بين الظهور
+            this.state.spawnInterval -= 100; // Reduce the spawn interval with increased difficulty
         }
     }
 
