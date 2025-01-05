@@ -81,22 +81,96 @@ class Game {
     }
 
     spawnItem() {
+        // Define the items with images and points as before
+        const items = [
+            { type: 'fish', points: 2, image: 'images/fish.png' },
+            { type: 'pearl', points: 5, image: 'images/pearl.png' },
+            { type: 'shrimp', points: 3, image: 'images/shrimp.png' },
+            { type: 'star', points: 0, effect: 'time', image: 'images/star.png' },
+            { type: 'snake', points: -7, effect: 'score', image: 'images/snake.png' },
+            { type: 'shark', points: 0, effect: 'life', image: 'images/shark.png' }
+        ];
+    
         const container = this.state.containers[Math.floor(Math.random() * this.state.containers.length)];
-        const item = document.createElement('div');
-        item.className = 'falling-item';
-        item.style.backgroundColor = container.color;
-        this.container.appendChild(item);
-        
+        const item = items[Math.floor(Math.random() * items.length)];
+        const itemElement = document.createElement('div');
+        itemElement.className = 'falling-item';
+        itemElement.style.backgroundImage = `url(${item.image})`;
+        itemElement.style.backgroundSize = 'contain';
+        itemElement.style.backgroundRepeat = 'no-repeat';
+        itemElement.style.width = '30px';  // Adjust based on image size
+        itemElement.style.height = '30px'; // Adjust based on image size
+    
+        this.container.appendChild(itemElement);
+    
+        // Get the width of the game container
+        const gameContainerWidth = document.getElementById('game-container').offsetWidth;
+    
+        // Calculate the left 20% margin and the right 20% margin
+        const marginLeft = gameContainerWidth * 0.2; // 20% of the screen width
+        const marginRight = gameContainerWidth * 0.2; // 20% of the screen width
+    
+        // Calculate the available width for item spawning (60% of the screen width)
+        const availableWidth = gameContainerWidth - marginLeft - marginRight;
+    
+        // Spawn the item within the available central area
         return {
-            element: item,
-            x: Math.random() * (window.innerWidth - 20),
-            y: -20,
+            element: itemElement,
+            x: Math.random() * availableWidth + marginLeft, // Random position within the central 60% width
+            y: -30,  // Start above the screen
             speed: 200 + this.state.difficultyLevel * 50, // Speed increases with difficulty level
-            type: container.type,
-            color: container.color
+            type: item.type,
+            points: item.points,
+            effect: item.effect,
+            image: item.image
         };
     }
-
+    spawnItem() {
+        // Define the items with images and points as before
+        const items = [
+            { type: 'fish', points: 2, image: 'pics/fish.png' },
+            { type: 'pearl', points: 5, image: 'pics/pearl.png' },
+            { type: 'shrimp', points: 3, image: 'pics/shrimp.png' },
+            { type: 'star', points: 0, effect: 'time', image: 'pics/star.png' },
+            { type: 'snake', points: -7, effect: 'score', image: 'pics/snake.png' },
+            { type: 'shark', points: 0, effect: 'life', image: 'pics/shark.png' }
+        ];
+    
+        const container = this.state.containers[Math.floor(Math.random() * this.state.containers.length)];
+        const item = items[Math.floor(Math.random() * items.length)];
+        const itemElement = document.createElement('div');
+        itemElement.className = 'falling-item';
+        itemElement.style.backgroundImage = `url(${item.image})`;
+        itemElement.style.backgroundSize = 'contain';
+        itemElement.style.backgroundRepeat = 'no-repeat';
+        itemElement.style.width = '70px';  // Adjust based on image size
+        itemElement.style.height = '70px'; // Adjust based on image size
+    
+        this.container.appendChild(itemElement);
+    
+        // Get the width of the game container
+        const gameContainerWidth = document.getElementById('game-container').offsetWidth;
+    
+        // Calculate the left 20% margin and the right 20% margin
+        const marginLeft = gameContainerWidth * 0.2; // 20% of the screen width
+        const marginRight = gameContainerWidth * 0.2; // 20% of the screen width
+    
+        // Calculate the available width for item spawning (60% of the screen width)
+        const availableWidth = gameContainerWidth - marginLeft - marginRight;
+    
+        // Spawn the item within the available central area
+        return {
+            element: itemElement,
+            x: Math.random() * availableWidth + marginLeft, // Random position within the central 60% width
+            y: -30,  // Start above the screen
+            speed: 200 + this.state.difficultyLevel * 50, // Speed increases with difficulty level
+            type: item.type,
+            points: item.points,
+            effect: item.effect,
+            image: item.image
+        };
+    }
+        
     updateContainers() {
         const containers = document.querySelectorAll('.item-container');
         this.state.containers.forEach((container, index) => {
@@ -143,7 +217,7 @@ class Game {
             this.render();
 
             // Increase difficulty after 10 seconds
-            if (this.state.timeRemaining % 10 === 0 && this.state.timeRemaining !== 60) {
+            if (this.state.timeRemaining % 20 === 0 && this.state.timeRemaining !== 60) {
                 this.increaseDifficulty();
             }
         }
@@ -153,30 +227,27 @@ class Game {
 
     update(deltaTime) {
         const moveSpeed = 600;
-        if (this.state.keys.has('ArrowLeft')) {
+    
+        // Arrow key movement
+        if (this.state.keys.has('ArrowLeft') || this.state.keys.has('a')) {
             this.state.playerX = Math.max(0, this.state.playerX - moveSpeed * deltaTime);
         }
-        if (this.state.keys.has('ArrowRight')) {
+        if (this.state.keys.has('ArrowRight') || this.state.keys.has('d')) {
             this.state.playerX = Math.min(window.innerWidth - 80, this.state.playerX + moveSpeed * deltaTime);
+            this.player.src = 'pics/facing_R.png';
         }
-        if (this.state.keys.has('ArrowUp')) {
-            this.state.playerY = Math.max(0, this.state.playerY - moveSpeed * deltaTime);
-        }
-        if (this.state.keys.has('ArrowDown')) {
-            this.state.playerY = Math.min(window.innerHeight - 20, this.state.playerY + moveSpeed * deltaTime);
-        }
-
+    
         for (let i = this.state.items.length - 1; i >= 0; i--) {
             const item = this.state.items[i];
             item.y += item.speed * deltaTime;
-
+    
             const playerBounds = {
                 left: this.state.playerX,
                 right: this.state.playerX + 80,
                 top: this.state.playerY,
                 bottom: this.state.playerY + 20
             };
-
+    
             const itemBounds = {
                 left: item.x,
                 right: item.x + 20,
@@ -193,25 +264,33 @@ class Game {
                         y: this.state.playerY
                     });
                     container.current++;
-                    this.state.score += 10;
-                    this.updateContainers();
-
+                    this.state.score += item.points;  // Use item points instead of a fixed 10
+                    this.updateContainers(); // Update the containers' visuals
+            
+                    // Update score board
+                    item.element.remove();
+                    this.updateScoreBoard();  // Ensure the UI updates
+            
                     // Check for win
                     if (this.checkWin()) {
                         this.winGame();
                     }
                 }
-                this.state.items.splice(i, 1);
-            } else if (item.y > window.innerHeight) {
-                this.state.lives--;
+            
+                // Shark caught, lose life
+                if (item.type === 'shark') {
+                    this.state.lives--;
+                    if (this.state.lives <= 0) this.endGame();
+                }
+
                 item.element.remove();
                 this.state.items.splice(i, 1);
-                if (this.state.lives <= 0) this.endGame();
             }
+                
         }
-
+    
         this.updateScoreBoard();
-    }
+    }    
 
     checkCollision(rect1, rect2) {
         return rect1.left < rect2.right &&
@@ -291,10 +370,17 @@ class Game {
             ],
             keys: new Set()
         };
-        
+        this.pauseMenu.style.display = 'none';
+        this.gameOver.style.display = 'none';
         this.createContainers();
         this.startGame();
     }
 }
 
-new Game();
+document.getElementById('start-btn').addEventListener('click', function() {
+    // Hide the starter page and show the game container
+    document.getElementById('starter-page').style.display = 'none';
+    document.getElementById('game-container').style.display = 'block';
+
+    new Game(); 
+});

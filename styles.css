@@ -3,33 +3,101 @@ body {
     overflow: hidden;
     background: #333;
     cursor: none; /* Hide cursor when moving player */
+    font-family: "Jersey 10", serif;
+}
+/* Welcome Message Styling */
+#welcome-message {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+    color: white;
+    text-align: center;
+    font-family: "Jersey 10", serif;
+    overflow: hidden;
+}
+
+/* Typing Effect Styling */
+#welc-txt {
+    font-size: 60px;
+    white-space: nowrap;
+    overflow: hidden;
+    border-right: 3px solid white;
+    width: 0;
+    animation: typing 3s steps(30, end) forwards, blink 0.5s step-end 2s infinite;
+}
+
+@keyframes typing {
+    from { width: 0; }
+    to { width: 100%; }  /* Ensure the text reaches full width */
+}
+
+@keyframes blink {
+    0% { border-right-color: white; }
+    49% { border-right-color: white; }
+    50% { border-right-color: transparent; }
+    100% { border-right-color: transparent; }
+}
+
+#starter-page {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-image: url('pics/startmenu.jpeg');
+    background-size: cover;
+    background-position: center;
+    color: white;
+    text-align: center;
+    cursor: default;
+}
+
+#starter-page h1 {
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+
+/* Start Button Styling */
+#start-btn {
+    margin-top: 10px;
+    padding: 10px;
+    background: none; /* Remove default button background */
+    border: none;
+    cursor: pointer;
+}
+
+#start-btn img {
+    width: 200px; /* Adjust the size of the image */
+    height: auto;
 }
 
 #game-container {
     width: 100vw;
     height: 100vh;
     position: relative;
-    background: #000;
+    background-image: url('pics/bg2.jpeg');
     overflow: hidden;
 }
 
 #player {
-    width: 80px;
+    width: 70px;
     height: 20px;
-    background: #fff;
+    padding-bottom: 20px;
     position: absolute;
-    border: 2px solid #fff;
     border-radius: 10px;
     pointer-events: none;
     z-index: 1000;
-}
+}   
 
 .falling-item {
     width: 20px;
     height: 20px;
     position: absolute;
     border-radius: 50%;
-    box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+    box-shadow: 0 0 10px rgba(255, 240, 23, 0.5);
     pointer-events: none;
 }
 
@@ -39,7 +107,7 @@ body {
     top: 20px;
     left: 20px;
     color: #fff;
-    font-size: 24px;
+    font-size: 38px;
     text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
     z-index: 1001;
 }
@@ -61,8 +129,12 @@ body {
     text-align: center;
     transition: opacity 0.3s ease-in-out;
     opacity: 0;
+    cursor: default; 
 }
 
+button {
+    cursor: pointer; /* Ensure buttons always show a pointer cursor */
+}
 #pause-menu[style*="block"], #game-over[style*="block"] {
     opacity: 1;
 }
@@ -82,14 +154,6 @@ button:hover {
     background: #ddd;
 }
 
-#level-indicator {
-    position: absolute;
-    top: 20px;
-    right: 20px;
-    color: #fff;
-    font-size: 24px;
-}
-
 .power-up-active {
     position: absolute;
     top: 60px;
@@ -106,31 +170,6 @@ button:hover {
     gap: 20px;
 }
 
-.item-container {
-    width: 50px;
-    height: 150px;
-    border: 2px solid white;
-    position: relative;
-    background-color: rgba(255, 255, 255, 0.1);
-}
-
-.fill-level {
-    position: absolute;
-    bottom: 0;
-    width: 100%;
-    height: 0%;
-    transition: height 0.3s ease;
-    opacity: 0.7;
-}
-
-.container-label {
-    position: absolute;
-    width: 100%;
-    text-align: center;
-    color: white;
-    top: -25px;
-    font-size: 14px;
-}
 
 #pause-menu, #game-over {
     display: none;

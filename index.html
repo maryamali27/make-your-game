@@ -5,15 +5,29 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Catch the Falling Things</title>
     <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Jersey+10&display=swap" rel="stylesheet">
 </head>
 <body>
+    <!-- Starter Page -->
+    <div id="starter-page">
+        <div id="welcome-message">
+            <h1 id="welc-txt">Welcome to adventures underwater!<br>Ready to collect some treasures?</h1>
+            <button id="start-btn">
+                <img src="pics/startbtn.png" alt="Start Button">
+            </button> 
+        </div>   
+    </div>
     <div id="game-container">
         <div id="score-board">
             <div id="timer">Time: 60s</div>
             <div id="score">Score: 0</div>
             <div id="lives">Lives: 3</div>
         </div>
-        <div id="player"></div>
+        <div id="player">
+            <img id="player-img" src="pics/facing_L.png" alt="Player" />
+        </div>
         <div id="containers"></div>
         <div id="pause-menu">
             <h2>PAUSED</h2>
