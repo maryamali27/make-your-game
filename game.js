@@ -2,11 +2,11 @@ class Game {
     constructor() {
         this.container = document.getElementById('game-container');
         this.player = document.getElementById('player');
+        this.playerImg = document.getElementById('player-img'); // Select the image element
         this.pauseMenu = document.getElementById('pause-menu');
         this.gameOver = document.getElementById('game-over');
         this.winMessage = document.getElementById('win-message');
 
-        
         // Calculate center position
         const gameWidth = document.getElementById('game-container').offsetWidth;
         const playerWidth = 150; // Match this with your player sprite width
@@ -35,24 +35,8 @@ class Game {
             keys: new Set()
         };
 
-        // Remove any existing duplicate sprites
-        const sprites = document.querySelectorAll('[style*="facing_L.png"], [style*="facing_R.png"]');
-        sprites.forEach(sprite => {
-            if (sprite !== this.player) {
-                sprite.remove();
-            }
-        });
-
-        // Set single player sprite with initial right-facing direction
-        this.player = document.getElementById('player');
-        this.player.style.backgroundImage = "url('pics/facing_R.png')";
-        this.player.style.backgroundSize = 'contain';
-        this.player.style.backgroundRepeat = 'no-repeat';
-
-        this.sprites = {
-            left: this.loadImage('facing_L.png'),
-            right: this.loadImage('facing_R.png')
-        };
+        // Set initial player image to facing right
+        this.playerImg.src = "pics/facing_R.png";
 
         this.setupEventListeners();
         this.createContainers();
@@ -221,11 +205,11 @@ class Game {
         // Simple left/right movement with sprite change
         if (this.state.keys.has('ArrowLeft')) {
             this.state.playerX = Math.max(0, this.state.playerX - moveSpeed * deltaTime);
-            this.player.style.backgroundImage = "url('pics/facing_L.png')";
+            this.playerImg.src = "pics/facing_L.png"; // Update image to facing left
         }
         if (this.state.keys.has('ArrowRight')) {
             this.state.playerX = Math.min(window.innerWidth - 80, this.state.playerX + moveSpeed * deltaTime);
-            this.player.style.backgroundImage = "url('pics/facing_R.png')";
+            this.playerImg.src = "pics/facing_R.png"; // Update image to facing right
         }
     
         for (let i = this.state.items.length - 1; i >= 0; i--) {
@@ -389,7 +373,7 @@ class Game {
         this.gameOver.style.display = 'none';
         this.createContainers();
         this.startGame();
-        this.player.style.backgroundImage = `url('pics/facing_R.png')`;
+        this.playerImg.src = "pics/facing_R.png"; // Reset image to facing right
     }
 
     loadImage(src) {
