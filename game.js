@@ -6,6 +6,7 @@ class Game {
         this.gameOver = document.getElementById('game-over');
         this.winMessage = document.getElementById('win-message');
 
+        
         // Calculate center position
         const gameWidth = document.getElementById('game-container').offsetWidth;
         const playerWidth = 150; // Match this with your player sprite width
