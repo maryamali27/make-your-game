@@ -2,9 +2,10 @@ body {
     margin: 0;
     overflow: hidden;
     background: #333;
-    cursor: none; /* Hide cursor when moving player */
+    cursor: default;
     font-family: "Jersey 10", serif;
 }
+
 /* Welcome Message Styling */
 #welcome-message {
     width: 100vw;
@@ -18,7 +19,6 @@ body {
     font-family: "Jersey 10", serif;
     overflow: hidden;
 }
-
 /* Typing Effect Styling */
 #welc-txt {
     font-size: 60px;
@@ -28,19 +28,16 @@ body {
     width: 0;
     animation: typing 3s steps(30, end) forwards, blink 0.5s step-end 2s infinite;
 }
-
 @keyframes typing {
     from { width: 0; }
     to { width: 100%; }  /* Ensure the text reaches full width */
 }
-
 @keyframes blink {
     0% { border-right-color: white; }
     49% { border-right-color: white; }
     50% { border-right-color: transparent; }
     100% { border-right-color: transparent; }
 }
-
 #starter-page {
     width: 100vw;
     height: 100vh;
@@ -54,12 +51,10 @@ body {
     text-align: center;
     cursor: default;
 }
-
 #starter-page h1 {
     font-size: 48px;
     margin-bottom: 20px;
 }
-
 /* Start Button Styling */
 #start-btn {
     margin-top: 10px;
@@ -68,7 +63,6 @@ body {
     border: none;
     cursor: pointer;
 }
-
 #start-btn img {
     width: 200px; /* Adjust the size of the image */
     height: auto;
@@ -80,26 +74,28 @@ body {
     position: relative;
     background-image: url('pics/bg2.jpeg');
     overflow: hidden;
+    cursor: default;
 }
 
 #player {
-    width: 70px;
-    height: 20px;
-    padding-bottom: 20px;
+    width: 150px;
+    height: 150px;
     position: absolute;
-    border-radius: 10px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
     pointer-events: none;
-    z-index: 1000;
-}   
+}  
 
 .falling-item {
     width: 20px;
     height: 20px;
     position: absolute;
     border-radius: 50%;
-    box-shadow: 0 0 10px rgba(255, 240, 23, 0.5);
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
     pointer-events: none;
 }
+
 
 /* Make score board more visible */
 #score-board {
@@ -129,12 +125,12 @@ body {
     text-align: center;
     transition: opacity 0.3s ease-in-out;
     opacity: 0;
-    cursor: default; 
+    cursor: default; /* Hide cursor when hovering over buttons */
 }
-
 button {
     cursor: pointer; /* Ensure buttons always show a pointer cursor */
 }
+
 #pause-menu[style*="block"], #game-over[style*="block"] {
     opacity: 1;
 }
@@ -154,6 +150,14 @@ button:hover {
     background: #ddd;
 }
 
+#level-indicator {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    color: #fff;
+    font-size: 24px;
+}
+
 .power-up-active {
     position: absolute;
     top: 60px;
@@ -170,6 +174,31 @@ button:hover {
     gap: 20px;
 }
 
+.item-container {
+    width: 50px;
+    height: 150px;
+    border: 2px solid white;
+    position: relative;
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.fill-level {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 0%;
+    transition: height 0.3s ease;
+    opacity: 0.7;
+}
+
+.container-label {
+    position: absolute;
+    width: 100%;
+    text-align: center;
+    color: white;
+    top: -25px;
+    font-size: 14px;
+}
 
 #pause-menu, #game-over {
     display: none;
@@ -196,4 +225,35 @@ button {
 
 button:hover {
     background: #ddd;
-} 
+}
+
+.message-overlay {
+    display: none;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0, 0, 0, 0.9);
+    padding: 20px;
+    border: 2px solid #fff;
+    color: #fff;
+    text-align: center;
+    z-index: 1000;
+}
+
+.container-item-image {
+    width: 40px;
+    height: 40px;
+    position: absolute;
+    top: -45px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.item-container {
+    position: relative;
+    margin-top: 45px;
+}
