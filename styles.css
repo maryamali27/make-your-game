@@ -20,7 +20,7 @@ body {
     overflow: hidden;
 }
 /* Typing Effect Styling */
-#welc-txt {
+#welcome-txt {
     font-size: 60px;
     white-space: nowrap;
     overflow: hidden;
@@ -39,17 +39,26 @@ body {
     100% { border-right-color: transparent; }
 }
 #starter-page {
+    position: relative; /* Ensure children are positioned relative to this container */
     width: 100vw;
     height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
-    background-image: url('pics/startmenu.jpeg');
-    background-size: cover;
-    background-position: center;
     color: white;
     text-align: center;
     cursor: default;
+    overflow: hidden; /* Hide overflow if video exceeds */
+}
+
+#background-video {
+    position: absolute; /* Position video absolutely to fill the container */
+    top: 0;
+    left: 0;
+    width: 100%; /* Make video take full width */
+    height: 100%; /* Make video take full height */
+    object-fit: cover; /* Cover entire area without stretching */
+    z-index: -1; /* Place video behind other content */
 }
 #starter-page h1 {
     font-size: 48px;
@@ -68,13 +77,24 @@ body {
     height: auto;
 }
 
+#starter-page,
 #game-container {
     width: 100vw;
     height: 100vh;
     position: relative;
-    background-image: url('pics/bg2.jpeg');
-    overflow: hidden;
+    overflow: hidden; /* Hide overflow */
     cursor: default;
+}
+
+#background-video,
+#game-background-video {
+    position: absolute; /* Position video absolutely to fill the container */
+    top: 0;
+    left: 0;
+    width: 100%; /* Full width */
+    height: 100%; /* Full height */
+    object-fit: cover; /* Cover the entire area */
+    z-index: -1; /* Place video behind other elements */
 }
 
 #player {
