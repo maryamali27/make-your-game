@@ -12,6 +12,9 @@
 <body>
     <!-- Starter Page -->
     <div id="starter-page">
+        <video autoplay loop muted id="background-video">
+            <source src="pics/37712-414754673_large.mp4" type="video/mp4"> <!-- Replace with a valid MP4 video URL -->
+        </video>
         <div id="welcome-message">
             <h1 id="welc-txt">Welcome to adventures underwater!<br>Ready to collect some treasures?</h1>
             <button id="start-btn">
@@ -19,7 +22,12 @@
             </button> 
         </div>   
     </div>
-    <div id="game-container">
+    <!-- Game Container -->
+    <div id="game-container" style="display: none;">
+        <video autoplay loop muted id="game-background-video">
+            <source src="pics/second.mp4" type="video/mp4"> <!-- Video for the game container -->
+            
+        </video>
         <div id="score-board">
             <div id="timer">Time: 60s</div>
             <div id="score">Score: 0</div>
