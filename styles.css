@@ -38,20 +38,6 @@ body {
     100% { border-right-color: transparent; }
 }
 
-/* 
-#starter-page {
-    position: relative;
-    width: 100vw;
-    height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    color: white;
-    text-align: center;
-    cursor: default;
-    overflow: hidden;
-} */
-
 #starter-page {
     width: 100vw;
     height: 100vh;
@@ -192,14 +178,6 @@ body {
     cursor: default;
 }
 
-/* #game-container {
-    width: 100vw;
-    height: 100vh;
-    position: relative;
-    background-image: url('pics/bg2.jpeg');
-    overflow: hidden;
-    cursor: default;
-} */
 
 #background-video,
 #game-background-video {
