@@ -6,7 +6,6 @@ body {
     font-family: "Jersey 10", serif;
 }
 
-/* Welcome Message Styling */
 #welcome-message {
     width: 100vw;
     height: 100vh;
@@ -19,7 +18,7 @@ body {
     font-family: "Jersey 10", serif;
     overflow: hidden;
 }
-/* Typing Effect Styling */
+
 #welcome-txt {
     font-size: 60px;
     white-space: nowrap;
@@ -30,7 +29,7 @@ body {
 }
 @keyframes typing {
     from { width: 0; }
-    to { width: 100%; }  /* Ensure the text reaches full width */
+    to { width: 60%; }
 }
 @keyframes blink {
     0% { border-right-color: white; }
@@ -39,8 +38,9 @@ body {
     100% { border-right-color: transparent; }
 }
 
+
 #starter-page {
-    position: relative; /* Ensure children are positioned relative to this container */
+    position: relative;
     width: 100vw;
     height: 100vh;
     display: flex;
@@ -49,32 +49,50 @@ body {
     color: white;
     text-align: center;
     cursor: default;
-    overflow: hidden; /* Hide overflow if video exceeds */
+    overflow: hidden;
 }
 
 #background-video {
-    position: absolute; /* Position video absolutely to fill the container */
+    position: absolute;
     top: 0;
     left: 0;
-    width: 100%; /* Make video take full width */
-    height: 100%; /* Make video take full height */
-    object-fit: cover; /* Cover entire area without stretching */
-    z-index: -1; /* Place video behind other content */
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
 }
+
 #starter-page h1 {
-    font-size: 48px;
+    font-size: 55px;
     margin-bottom: 20px;
 }
-/* Start Button Styling */
-#start-btn {
-    margin-top: 10px;
+
+#button-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    margin-top: 20px; 
+}
+
+#start-btn, #tut-btn {
+    margin: 0;
     padding: 10px;
-    background: none; /* Remove default button background */
+    background: none;
     border: none;
     cursor: pointer;
 }
+
+#start-btn {
+    margin-top: 10px;
+    padding: 10px;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
 #start-btn img {
-    width: 200px; /* Adjust the size of the image */
+    width: 130px;
     height: auto;
 }
 
@@ -84,13 +102,12 @@ body {
     background: none;
     border: none;
     cursor: pointer;
-    height: auto;
-    width: 25px;
+    width: 20px;
 }
 
 #tut-btn img {
     max-width: 300px;
-    width: 100px;
+    width: 90px;
     height: auto;
 }
 
@@ -98,6 +115,7 @@ body {
     display: none;
     position: absolute;
     top: 50%;
+    left: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
     width: 75%;
@@ -161,9 +179,18 @@ body {
     cursor: default;
 }
 
+/* #game-container {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+    background-image: url('pics/bg2.jpeg');
+    overflow: hidden;
+    cursor: default;
+} */
+
 #background-video,
 #game-background-video {
-    position: absolute; /* Position video absolutely to fill the container */
+    position: absolute;
     top: 0;
     left: 0;
     width: 100%; /* Full width */
@@ -191,8 +218,6 @@ body {
     pointer-events: none;
 }
 
-
-/* Make score board more visible */
 #score-board {
     position: fixed;
     top: 20px;
@@ -208,7 +233,7 @@ body {
 }
 
 button {
-    cursor: pointer; /* Ensure buttons always show a pointer cursor */
+    cursor: pointer;
 }
 
 #pause-menu[style*="block"], #game-over[style*="block"] {
@@ -218,16 +243,11 @@ button {
 button {
     margin: 10px;
     padding: 10px 20px;
-    font-size: 16px;
+    font-size: 20px;
     cursor: pointer;
-    background: linear-gradient(90deg, #fff, #ccc);
     transition: background 0.3s;
     border: none;
     border-radius: 5px;
-}
-
-button:hover {
-    background: #ddd;
 }
 
 #restart-btn, #continue-btn, #restart-game-btn{
@@ -244,7 +264,6 @@ button:hover {
     font-style: italic;
     font: 20px;
 }
-
 
 #level-indicator {
     position: absolute;
@@ -355,8 +374,6 @@ button:hover {
     font-size: 30px;
     margin: 10px;
 }
-
-
 
 .container-item-image {
     width: 40px;

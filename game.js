@@ -106,7 +106,7 @@ class Game {
         // Only spawn items that haven't reached their required count
         const availableContainers = this.state.containers.filter(c => c.current < c.required);
         
-        // Filter item types based on game conditions
+        // Filter item types based on game conditions- containers arent full yet
         const items = availableContainers.length > 0 ? [
             { type: 'fish', points: 2, image: 'pics/fish.png' },
             { type: 'pearl', points: 5, image: 'pics/pearl.png' },
@@ -170,13 +170,6 @@ class Game {
     }
 
     startGame() {
-        // pikachu sfx
-        const pikachu = new Audio('sounds/pikachu.mp3');
-        pikachu.volume = 0.15;
-        pikachu.play().catch((error) => {
-            console.error("Audio playback failed: ", error);
-        });
-
         clearInterval(this.timer); // No duplicate times
         this.timer = setInterval(() => {
             if (!this.state.isPaused && !this.state.isGameOver && !this.state.isGameWon) {
@@ -359,7 +352,7 @@ class Game {
         return this.state.containers.every(container => container.current >= container.required);
     }
 
- restart() {
+restart() {
     clearInterval(this.timer);
     cancelAnimationFrame(this.animationFrameId);
     
@@ -397,30 +390,30 @@ class Game {
     this.createContainers();
     this.startGame(); // Start a new game
     this.playerImg.src = "pics/facing_R.png"; // Reset image to facing right
- }
+}
 
- }
+}
 
- const tutorialBtn = document.getElementById('tut-btn');
- const tutorial = document.getElementById('tutorial');
- const closeTutorialBtn = document.getElementById('close-tutorial-btn');
+const tutorialBtn = document.getElementById('tut-btn');
+const tutorial = document.getElementById('tutorial');
+const closeTutorialBtn = document.getElementById('close-tutorial-btn');
 
- tutorialBtn.addEventListener('click', () => {
+tutorialBtn.addEventListener('click', () => {
     openMenu.play()
     tutorial.style.display = 'block';
- });
+});
 
- closeTutorialBtn.addEventListener('click', () => {
+closeTutorialBtn.addEventListener('click', () => {
     tutorial.style.display = 'none';
- });
+});
 
- document.getElementById('start-btn').addEventListener('click', function() {
+document.getElementById('start-btn').addEventListener('click', function() {
     // Hide the starter page and show the game container
     document.getElementById('starter-page').style.display = 'none';
     document.getElementById('game-container').style.display = 'block';
 
     // main underwater audio
-    const underwaterAudio = new Audio('https://soundcloud.com/mariam-ali-19021888/underwater-ambiance?si=e0b31654278a45ae88ffd2c3e6e662dd&utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing');
+    const underwaterAudio = new Audio('sounds/underwater-ambiance.mp3');
     underwaterAudio.loop = true;
     underwaterAudio.volume = 0.06; // Dec audio
     underwaterAudio.play().catch((error) => {
@@ -428,4 +421,4 @@ class Game {
     });
 
     new Game(); 
- });
+});
