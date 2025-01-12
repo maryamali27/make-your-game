@@ -38,7 +38,7 @@ body {
     100% { border-right-color: transparent; }
 }
 
-
+/* 
 #starter-page {
     position: relative;
     width: 100vw;
@@ -50,6 +50,19 @@ body {
     text-align: center;
     cursor: default;
     overflow: hidden;
+} */
+
+#starter-page {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-image: url('https://i.pinimg.com/originals/01/40/cb/0140cbe44dae11035a7e73cffa930133.gif');
+    background-size: cover;
+    background-position: center;
+    text-align: center;
+    cursor: default;
 }
 
 #background-video {
@@ -219,6 +232,7 @@ body {
 }
 
 #score-board {
+    display: none;
     position: fixed;
     top: 20px;
     left: 20px;

@@ -408,6 +408,8 @@ closeTutorialBtn.addEventListener('click', () => {
 });
 
 document.getElementById('start-btn').addEventListener('click', function() {
+    document.getElementById('score-board').style.display = 'block';
+
     // Hide the starter page and show the game container
     document.getElementById('starter-page').style.display = 'none';
     document.getElementById('game-container').style.display = 'block';
