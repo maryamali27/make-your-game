@@ -8,25 +8,38 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Jersey+10&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
 </head>
 <body>
     <!-- Starter Page -->
     <div id="starter-page">
         <video autoplay loop muted id="background-video">
-            <source src="https://cdn.pixabay.com/video/2020/04/30/37712-414754673_large.mp4" type="video/mp4"> <!-- Replace with a valid MP4 video URL -->
+            <source src="https://cdn.pixabay.com/video/2020/04/30/37712-414754673_large.mp4" type="video/mp4"> 
         </video>
         <div id="welcome-message">
             <h1 id="welcome-txt">Welcome to adventures underwater!<br>Ready to collect some treasures?</h1>
             <button id="start-btn">
-                <img src="pics/startbtn.png" alt="Start Button">
-            </button> 
-        </div>   
+                <img src="pics/genStart.png" alt="Start Button">
+            </button>
+            <button id="tut-btn">
+                <img src="pics/tut.png" alt="Tutorial Button">
+            </button>  
+        </div> 
+    </div>
+    
+
+    <div id="tutorial" class="message-overlay">
+        <h2>Game Tutorial</h2>
+        <p>Collect all points, avoid sharks and snakes, and have fun!</p>
+        <img src="pics/points.png" alt="Tutorial Image" id="points-sys"/>
+        <p2 id="instructions">Star: Extra 7s(in remaining 25s), Shark: life loss, Snake: -7p<br>Fish: 2p, Shrimp: 3p, Pearl: 5p</p>
+        <button id="close-tutorial-btn">Close</button>
     </div>
     <!-- Game Container -->
     <div id="game-container" >
         <video autoplay loop muted id="game-background-video">
-            <source src="https://cdn.pixabay.com/video/2019/09/13/26830-361092105_large.mp4" type="video/mp4"> <!-- Video for the game container -->
-            
+            <source src="https://cdn.pixabay.com/video/2019/09/13/26830-361092105_large.mp4" type="video/mp4"> 
         </video>
         <div id="score-board">
             <div id="timer">Time: 60s</div>

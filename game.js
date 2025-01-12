@@ -1,3 +1,6 @@
+const openMenu = new Audio('sounds/flipping.mp3');
+openMenu.volume = 0.06;
+
 class Game {
     constructor() {
         this.container = document.getElementById('game-container');
@@ -14,7 +17,7 @@ class Game {
 
         this.state = {
             playerX: centerX, // Set initial X to center
-            playerY: 500,    // Keep existing Y position
+            playerY: 500,    // Fixed Y coordinates
             facing: 'right',
             items: [],
             stackedItems: [],
@@ -46,7 +49,10 @@ class Game {
     setupEventListeners() {
         document.addEventListener('keydown', (e) => {
             this.state.keys.add(e.key);
-            if (e.key === 'Escape') this.togglePause();
+            if (e.key === 'Escape') {
+                openMenu.play()
+                this.togglePause();
+            }
             e.preventDefault();
         });
 
@@ -100,23 +106,23 @@ class Game {
         // Only spawn items that haven't reached their required count
         const availableContainers = this.state.containers.filter(c => c.current < c.required);
         
-        // If all containers are full, only spawn stars, snakes, and sharks
+        // Filter item types based on game conditions
         const items = availableContainers.length > 0 ? [
             { type: 'fish', points: 2, image: 'pics/fish.png' },
             { type: 'pearl', points: 5, image: 'pics/pearl.png' },
             { type: 'shrimp', points: 3, image: 'pics/shrimp.png' },
-            { type: 'star', points: 0, effect: 'time', image: 'pics/star.png' },
             { type: 'snake', points: -7, effect: 'score', image: 'pics/snake.png' },
-            { type: 'shark', points: 0, effect: 'life', image: 'pics/shark.png' }
+            { type: 'shark', points: 0, effect: 'life', image: 'pics/shark.png' },
+            ...(this.state.timeRemaining <= 25 ? [{ type: 'star', points: 0, effect: 'time', image: 'pics/star.png' }] : [])
         ].filter(item => {
             if (['star', 'snake', 'shark'].includes(item.type)) return true;
             return availableContainers.some(c => c.type === item.type);
         }) : [
-            { type: 'star', points: 0, effect: 'time', image: 'pics/star.png' },
+            ...(this.state.timeRemaining <= 25 ? [{ type: 'star', points: 0, effect: 'time', image: 'pics/star.png' }] : []),
             { type: 'snake', points: -7, effect: 'score', image: 'pics/snake.png' },
             { type: 'shark', points: 0, effect: 'life', image: 'pics/shark.png' }
         ];
-
+    
         const item = items[Math.floor(Math.random() * items.length)];
         const itemElement = document.createElement('div');
         itemElement.className = 'falling-item';
@@ -125,14 +131,14 @@ class Game {
         itemElement.style.backgroundRepeat = 'no-repeat';
         itemElement.style.width = '70px';
         itemElement.style.height = '70px';
-
+    
         this.container.appendChild(itemElement);
-
+    
         const gameContainerWidth = document.getElementById('game-container').offsetWidth;
         const marginLeft = gameContainerWidth * 0.2;
         const marginRight = gameContainerWidth * 0.2;
         const availableWidth = gameContainerWidth - marginLeft - marginRight;
-
+    
         return {
             element: itemElement,
             x: Math.random() * availableWidth + marginLeft,
@@ -144,7 +150,7 @@ class Game {
             image: item.image
         };
     }
-        
+            
     updateContainers() {
         const containers = document.querySelectorAll('.item-container');
         this.state.containers.forEach((container, index) => {
@@ -164,6 +170,14 @@ class Game {
     }
 
     startGame() {
+        // pikachu sfx
+        const pikachu = new Audio('sounds/pikachu.mp3');
+        pikachu.volume = 0.15;
+        pikachu.play().catch((error) => {
+            console.error("Audio playback failed: ", error);
+        });
+
+        clearInterval(this.timer); // No duplicate times
         this.timer = setInterval(() => {
             if (!this.state.isPaused && !this.state.isGameOver && !this.state.isGameWon) {
                 this.state.timeRemaining--;
@@ -190,7 +204,7 @@ class Game {
             this.update(deltaTime);
             this.render();
 
-            // Increase difficulty after 10 seconds
+            
             if (this.state.timeRemaining % 20 === 0 && this.state.timeRemaining !== 60) {
                 this.increaseDifficulty();
             }
@@ -202,12 +216,11 @@ class Game {
     update(deltaTime) {
         const moveSpeed = 600;
         
-        // Simple left/right movement with sprite change
-        if (this.state.keys.has('ArrowLeft')) {
+        if (this.state.keys.has('ArrowLeft') || this.state.keys.has('a')) {
             this.state.playerX = Math.max(0, this.state.playerX - moveSpeed * deltaTime);
             this.playerImg.src = "pics/facing_L.png"; // Update image to facing left
         }
-        if (this.state.keys.has('ArrowRight')) {
+        if (this.state.keys.has('ArrowRight') || this.state.keys.has('d')) {
             this.state.playerX = Math.min(window.innerWidth - 80, this.state.playerX + moveSpeed * deltaTime);
             this.playerImg.src = "pics/facing_R.png"; // Update image to facing right
         }
@@ -230,11 +243,10 @@ class Game {
                         this.endGame();
                     }
                 } else if (['fish', 'pearl', 'shrimp'].includes(item.type)) {
-                    // Update container count and score
                     const container = this.state.containers.find(c => c.type === item.type);
                     if (container) {
                         container.current++;
-                        this.updateContainers(); // Update container display
+                        this.updateContainers();
                     }
                     
                     // Add points
@@ -253,7 +265,6 @@ class Game {
                 item.element.remove();
                 this.state.items.splice(i, 1);
             } else if (item.y > 600) {
-                // Miss logic - only lose lives for missing valuable items except stars
                 if (['shrimp', 'fish', 'pearl'].includes(item.type)) {
                     this.state.lives--;
                     if (this.state.lives <= 0) {
@@ -266,7 +277,6 @@ class Game {
             }
         }
     
-        // Check for win condition after updating containers
         if (this.state.containers.every(container => container.current >= container.required)) {
             this.winGame();
             return;
@@ -297,6 +307,7 @@ class Game {
     }
 
     togglePause() {
+        openMenu.play()
         this.state.isPaused = !this.state.isPaused;
         this.pauseMenu.style.display = this.state.isPaused ? 'block' : 'none';
     }
@@ -309,17 +320,24 @@ class Game {
     }
 
     winGame() {
+        // winning sfx
+        const youWon = new Audio('sounds/win.mp3');
+        youWon.volume = 0.1;
+        youWon.play().catch((error) => {
+            console.error("Audio playback failed: ", error);
+        });
+
         this.state.isGameWon = true;
         clearInterval(this.timer);
         
+        this.updateScoreBoard();
         // Show win message
         const winMessage = document.getElementById('win-message');
         if (winMessage) {
             winMessage.style.display = 'block';
             winMessage.innerHTML = `
-                <h2>Congratulations!</h2>
-                <p>You Won!</p>
-                <p>Final Score: ${this.state.score}</p>
+                <h2>Congratulations, you Did It!<br><p>You’ve collected all the treasures and completed your mission!<br>Final Score: ${this.state.score}</p></h2>
+                <img id="win-image" src="pics/treasure.png" alt="Winning Image">
                 <button id="restart-win-btn">Play Again</button>
             `;
             
@@ -341,52 +359,73 @@ class Game {
         return this.state.containers.every(container => container.current >= container.required);
     }
 
-    restart() {
-        this.state.items.forEach(item => item.element.remove());
-        this.state.containers.forEach(container => {
-            container.stack.forEach(item => item.element.remove());
-        });
-        
-        this.state = {
-            playerX: 360,
-            playerY: 500,
-            facing: 'right',
-            items: [],
-            stackedItems: [],
-            score: 0,
-            lives: 3,
-            isPaused: false,
-            isGameOver: false,
-            isGameWon: false,
-            timeRemaining: 60,
-            lastSpawn: 0,
-            spawnInterval: 1500,
-            difficultyLevel: 1,
-            containers: [
-                { type: 'shrimp', current: 0, required: 5, color: '#ff0000', stack: [] },
-                { type: 'fish', current: 0, required: 5, color: '#0000ff', stack: [] },
-                { type: 'pearl', current: 0, required: 5, color: '#00ff00', stack: [] }
-            ],
-            keys: new Set()
-        };
-        this.pauseMenu.style.display = 'none';
-        this.gameOver.style.display = 'none';
-        this.createContainers();
-        this.startGame();
-        this.playerImg.src = "pics/facing_R.png"; // Reset image to facing right
-    }
+ restart() {
+    clearInterval(this.timer);
+    cancelAnimationFrame(this.animationFrameId);
+    
+    this.state.items.forEach(item => item.element.remove());
+    this.state.containers.forEach(container => {
+        container.stack.forEach(item => item.element.remove());
+    });
 
-    loadImage(src) {
-        const img = new Image();
-        img.src = src;
-        return img;
-    }
-}
+    // Reset game state
+    this.state = {
+        playerX: 360,
+        playerY: 500,
+        facing: 'right',
+        items: [],
+        stackedItems: [],
+        score: 0,
+        lives: 3,
+        isPaused: false,
+        isGameOver: false,
+        isGameWon: false,
+        timeRemaining: 60,
+        lastSpawn: 0,
+        spawnInterval: 1500,
+        difficultyLevel: 1,
+        containers: [
+            { type: 'shrimp', current: 0, required: 5, color: '#ff0000', stack: [] },
+            { type: 'fish', current: 0, required: 5, color: '#0000ff', stack: [] },
+            { type: 'pearl', current: 0, required: 5, color: '#00ff00', stack: [] }
+        ],
+        keys: new Set()
+    };
+    
+    this.pauseMenu.style.display = 'none';
+    this.gameOver.style.display = 'none';
+    this.createContainers();
+    this.startGame(); // Start a new game
+    this.playerImg.src = "pics/facing_R.png"; // Reset image to facing right
+ }
 
-document.getElementById('start-btn').addEventListener('click', function() {
+ }
+
+ const tutorialBtn = document.getElementById('tut-btn');
+ const tutorial = document.getElementById('tutorial');
+ const closeTutorialBtn = document.getElementById('close-tutorial-btn');
+
+ tutorialBtn.addEventListener('click', () => {
+    openMenu.play()
+    tutorial.style.display = 'block';
+ });
+
+ closeTutorialBtn.addEventListener('click', () => {
+    tutorial.style.display = 'none';
+ });
+
+ document.getElementById('start-btn').addEventListener('click', function() {
     // Hide the starter page and show the game container
     document.getElementById('starter-page').style.display = 'none';
     document.getElementById('game-container').style.display = 'block';
 
+    // main underwater audio
+    const underwaterAudio = new Audio('https://soundcloud.com/mariam-ali-19021888/underwater-ambiance?si=e0b31654278a45ae88ffd2c3e6e662dd&utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing');
+    underwaterAudio.loop = true;
+    underwaterAudio.volume = 0.06; // Dec audio
+    underwaterAudio.play().catch((error) => {
+        console.error("Audio playback failed: ", error);
+    });
+
     new Game(); 
-});
+ });

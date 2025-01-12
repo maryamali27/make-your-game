@@ -38,6 +38,7 @@ body {
     50% { border-right-color: transparent; }
     100% { border-right-color: transparent; }
 }
+
 #starter-page {
     position: relative; /* Ensure children are positioned relative to this container */
     width: 100vw;
@@ -75,6 +76,80 @@ body {
 #start-btn img {
     width: 200px; /* Adjust the size of the image */
     height: auto;
+}
+
+#tut-btn {
+    margin-top: 10px;
+    padding: 10px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    height: auto;
+    width: 25px;
+}
+
+#tut-btn img {
+    max-width: 300px;
+    width: 100px;
+    height: auto;
+}
+
+#tutorial {
+    display: none;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 75%;
+    height: 58%;
+    max-width:600px;
+    background-image: url('pics/scroll.png'); /* Path to your scroll image */
+    background-size: cover;
+    background-position: center;
+    padding: 20px;
+    color: #fff;
+    text-align: center;
+    z-index: 9999;
+}
+
+#points-sys{
+    max-width: 200px;
+    height: auto;
+    width: 30%;
+    margin: 10px auto;
+    display: block;
+    border-radius: 10px; 
+}
+
+#instructions{
+    font-size: 21px;
+    color: black;
+    margin-bottom: 0px;
+}
+
+#tutorial h2 {
+    color: black;
+    font-size: 45px;
+    margin-bottom: 12px;
+}
+
+#tutorial p {
+    color: black;
+    font-size: 22px;
+    margin-top: 10px;
+    margin-bottom: 20px;
+}
+
+#close-tutorial-btn {
+    margin-top: 0px;
+    padding: 10px 20px;
+    font-size: 18px;
+    font-style: italic;
+    cursor: pointer;
+    background-color: rgb(251, 202, 169);
+    border: none;
+    border-radius: 5px;
+    font-family: "Jersey 10", serif;
 }
 
 #starter-page,
@@ -132,21 +207,6 @@ body {
     margin-bottom: 10px;
 }
 
-#pause-menu, #game-over {
-    display: none;
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    background: rgba(0, 0, 0, 0.9);
-    padding: 20px;
-    border: 2px solid #fff;
-    color: #fff;
-    text-align: center;
-    transition: opacity 0.3s ease-in-out;
-    opacity: 0;
-    cursor: default; /* Hide cursor when hovering over buttons */
-}
 button {
     cursor: pointer; /* Ensure buttons always show a pointer cursor */
 }
@@ -170,20 +230,28 @@ button:hover {
     background: #ddd;
 }
 
+#restart-btn, #continue-btn, #restart-game-btn{
+    padding: 25px,25px;
+    background-color: rgb(251, 202, 169);
+    font-family: "Jersey 10", serif;
+    font-style: italic;
+    font: 30px;
+}
+
+#restart-win-btn{
+    background-color: rgb(251, 202, 169);
+    font-family: "Jersey 10", serif;
+    font-style: italic;
+    font: 20px;
+}
+
+
 #level-indicator {
     position: absolute;
     top: 20px;
     right: 20px;
     color: #fff;
     font-size: 24px;
-}
-
-.power-up-active {
-    position: absolute;
-    top: 60px;
-    right: 20px;
-    color: #f0f;
-    font-size: 16px;
 }
 
 #containers {
@@ -226,40 +294,69 @@ button:hover {
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    background: rgba(0, 0, 0, 0.9);
+    width: 40%; /* Adjust width to make the menu smaller */
+    height: 30%;
+    max-width: 300px; /* Set a maximum width for larger screens */
+    background-image: url('pics/scroll.png');
+    background-size: cover;
+    background-position: center;
     padding: 20px;
-    border: 2px solid #fff;
-    color: #fff;
     text-align: center;
+    z-index: 9999; /* Ensure it appears above everything else */
+
 }
 
-button {
-    margin: 10px;
-    padding: 10px 20px;
-    font-size: 16px;
-    cursor: pointer;
-    background: #fff;
-    border: none;
-    border-radius: 5px;
-}
-
-button:hover {
-    background: #ddd;
-}
-
-.message-overlay {
+#win-message{
     display: none;
     position: absolute;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    background: rgba(0, 0, 0, 0.9);
+    width: 75%;
+    height: 58%;
+    max-width:600px;
+    background-image: url('pics/scroll.png');
+    background-size: cover;
+    background-position: center;
     padding: 20px;
-    border: 2px solid #fff;
     color: #fff;
     text-align: center;
-    z-index: 1000;
+    z-index: 9999;
 }
+
+#win-image {
+    max-width: 200px;
+    height: auto;
+    width: 26%;
+    margin: 10px auto;
+    display: block;
+    border-radius: 10px;
+}
+
+
+#win-message h2{
+    color: black;
+    font-size: 26px;
+}
+
+#win-message p{
+    margin-top: 10px;
+    font-size: 28px;
+    color: rgb(21, 15, 15);
+    margin-bottom: 5px;
+}
+
+#pause-menu, #game-over h2{
+    font: 80px;
+    padding-top: 20px;
+}
+
+#final-score{
+    font-size: 30px;
+    margin: 10px;
+}
+
+
 
 .container-item-image {
     width: 40px;
