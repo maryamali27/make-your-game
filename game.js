@@ -1,6 +1,9 @@
 const openMenu = new Audio('sounds/flipping.mp3');
 openMenu.volume = 0.06;
 
+const levelUp = new Audio('sounds/level-up.mp3')
+levelUp.volume = 0.06;
+
 class Game {
     constructor() {
         this.container = document.getElementById('game-container');
@@ -12,7 +15,7 @@ class Game {
 
         // Calculate center position
         const gameWidth = document.getElementById('game-container').offsetWidth;
-        const playerWidth = 150; // Match this with your player sprite width
+        const playerWidth = 150;
         const centerX = (gameWidth - playerWidth) / 2;
 
         this.state = {
@@ -31,9 +34,9 @@ class Game {
             spawnInterval: 1500, // The time between spawns starts larger
             difficultyLevel: 1, // Initial difficulty level
             containers: [
-                { type: 'shrimp', current: 0, required: 5, color: '#ff0000', stack: [] },
-                { type: 'fish', current: 0, required: 5, color: '#0000ff', stack: [] },
-                { type: 'pearl', current: 0, required: 5, color: '#00ff00', stack: [] }
+                { type: 'shrimp', current: 0, required: 5, color: '#ff0000', stack: [], isMaxed: false },
+                { type: 'fish', current: 0, required: 5, color: '#0000ff', stack: [], isMaxed: false },
+                { type: 'pearl', current: 0, required: 5, color: '#00ff00', stack: [], isMaxed: false }
             ],
             keys: new Set()
         };
@@ -106,7 +109,7 @@ class Game {
         // Only spawn items that haven't reached their required count
         const availableContainers = this.state.containers.filter(c => c.current < c.required);
         
-        // Filter item types based on game conditions- containers arent full yet
+        // Filter item types based on game conditions- containers arent full exist
         const items = availableContainers.length > 0 ? [
             { type: 'fish', points: 2, image: 'pics/fish.png' },
             { type: 'pearl', points: 5, image: 'pics/pearl.png' },
@@ -115,8 +118,8 @@ class Game {
             { type: 'shark', points: 0, effect: 'life', image: 'pics/shark.png' },
             ...(this.state.timeRemaining <= 25 ? [{ type: 'star', points: 0, effect: 'time', image: 'pics/star.png' }] : [])
         ].filter(item => {
-            if (['star', 'snake', 'shark'].includes(item.type)) return true;
-            return availableContainers.some(c => c.type === item.type);
+            if (['star', 'snake', 'shark'].includes(item.type)) return true; //always spawn
+            return availableContainers.some(c => c.type === item.type); //only spawn if the container exists
         }) : [
             ...(this.state.timeRemaining <= 25 ? [{ type: 'star', points: 0, effect: 'time', image: 'pics/star.png' }] : []),
             { type: 'snake', points: -7, effect: 'score', image: 'pics/snake.png' },
@@ -160,6 +163,13 @@ class Game {
             const fillPercentage = (container.current / container.required) * 100;
             fillLevel.style.height = `${Math.min(fillPercentage, 100)}%`;
             label.textContent = `${container.current}/${container.required}`;
+
+        // level-up sound when
+        if (container.current === container.required && !container.isMaxed) {
+            levelUp.play();
+            container.isMaxed = true;
+        }
+
         });
     }
 
@@ -179,7 +189,7 @@ class Game {
         }, 1000);
 
         this.lastTime = performance.now();
-        requestAnimationFrame(this.gameLoop.bind(this));
+        requestAnimationFrame(this.gameLoop.bind(this)); //ensures 60fps
     }
 
     gameLoop(timestamp) {
@@ -225,7 +235,7 @@ class Game {
             // Collision detection
             if (item.y > this.state.playerY - 10 && 
                 item.y < this.state.playerY + 30 &&
-                item.x < (this.state.playerX + 80) &&
+                item.x < (this.state.playerX + 100) && //changed player's width to 100
                 (item.x + 20) > this.state.playerX) {
                 
                 if (item.type === 'star') {
@@ -329,7 +339,7 @@ class Game {
         if (winMessage) {
             winMessage.style.display = 'block';
             winMessage.innerHTML = `
-                <h2>Congratulations, you Did It!<br><p>You’ve collected all the treasures and completed your mission!<br>Final Score: ${this.state.score}</p></h2>
+                <h2>Congratulations!<p>You’ve collected all the treasures and completed your mission!<br>Final Score: ${this.state.score}</p></h2>
                 <img id="win-image" src="pics/treasure.png" alt="Winning Image">
                 <button id="restart-win-btn">Play Again</button>
             `;
