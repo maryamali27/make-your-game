@@ -2,7 +2,7 @@ import { openMenu, underwaterAmbiance } from './audio.js';
 import { UI } from './ui.js';
 import { Game } from './game.js';
 
-export class EventHandlers { // game start and tutorial
+export class EventHandlers { // game start and tutorial btns
     static initializeTutorialHandlers() {
         const tutorialBtn = document.getElementById('tut-btn');
         const tutorial = document.getElementById('tutorial');

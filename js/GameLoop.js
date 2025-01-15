@@ -1,4 +1,4 @@
-export class GameLoop {
+export class GameLoop { // Animations
     constructor(game) {
         this.game = game;
         this.lastTime = 0;

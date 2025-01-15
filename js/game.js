@@ -7,7 +7,7 @@ import { openMenu, winSound } from './audio.js';
 import { Movement } from './movement.js';
 import { GameLoop } from './GameLoop.js';
 
-export class Game { // game itself, combine the fragments of the functions
+export class Game { // game, combine the fragments of the functions- main game mechanics
     constructor() {
         this.container = document.getElementById('game-container');
         this.ui = new UI(this);
@@ -47,31 +47,23 @@ export class Game { // game itself, combine the fragments of the functions
     }
 
     restart() {
-        this.gameLoop.stop();
-        
-        // Clear all existing items from the screen
+        this.gameLoop.stop();        
         this.state.items.forEach(item => item.element.remove());
         
-        // Reset container manager
         this.containerManager = new ContainerManager();
         this.containerManager.createContainers();
         
         const gameWidth = this.container.offsetWidth;
         
-        // Reset game state with new containers and width
         this.state.restart(this.containerManager.containers, gameWidth);
         
-        // Reset player position and movement
         this.player = new Player(gameWidth);
         this.movement = new Movement(this.player, this.state);
         
-        // Ensure player position is synced
         this.player.updatePosition(this.state.playerX, this.state.playerY);
         
-        // Reset UI
         this.ui.reset();
         
-        // Start new game loop
         this.gameLoop = new GameLoop(this);
         this.gameLoop.start();
     }

@@ -1,4 +1,4 @@
-export class GameState { // main constructor
+export class GameState { // main constructor and flags, restart
     constructor(gameWidth, containers) {
         this.playerX = (gameWidth - 150) / 2;
         this.playerY = 500;
@@ -71,12 +71,9 @@ export class GameState { // main constructor
         this.difficultyLevel = 1;
         this.keys = new Set();
         
-        // Reset player position
         const playerWidth = 150;
         this.playerX = (gameWidth - playerWidth) / 2;
         this.playerY = 500;
-        
-        // Reset scoreboard
         this.updateScoreBoard();
     }
 } 

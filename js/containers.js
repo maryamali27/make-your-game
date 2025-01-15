@@ -1,6 +1,6 @@
 import { levelUp } from './audio.js';
 
-export class ContainerManager { // item containers
+export class ContainerManager { // item containers- creation and update
     constructor() {
         this.containers = [
             { type: 'shrimp', current: 0, required: 5, color: '#ff0000', stack: [], isMaxed: false },
@@ -52,6 +52,7 @@ export class ContainerManager { // item containers
             fillLevel.style.height = `${Math.min(fillPercentage, 100)}%`;
             label.textContent = `${container.current}/${container.required}`;
 
+            // If filled, q sfx
             if (container.current === container.required && !container.isMaxed) {
                 levelUp.play();
                 container.isMaxed = true;
