@@ -1,4 +1,4 @@
-export class GameState {
+export class GameState { // main constructor
     constructor(gameWidth, containers) {
         this.playerX = (gameWidth - 150) / 2;
         this.playerY = 500;
@@ -24,6 +24,14 @@ export class GameState {
         document.getElementById('timer').textContent = `Time: ${this.timeRemaining}s`;
     }
 
+    updateTimer() {
+        if (!this.isPaused && !this.isGameOver && !this.isGameWon) {
+            this.timeRemaining--;
+            return this.timeRemaining <= 0;
+        }
+        return false;
+    }
+
     togglePause() {
         this.isPaused = !this.isPaused;
     }
@@ -47,15 +55,7 @@ export class GameState {
         }
     }
 
-    updateTimer() {
-        if (!this.isPaused && !this.isGameOver && !this.isGameWon) {
-            this.timeRemaining--;
-            return this.timeRemaining <= 0;
-        }
-        return false;
-    }
-
-    restart(containers) {
+    restart(containers, gameWidth) {
         // Clear all game state
         this.containers = containers;
         this.items = [];
@@ -70,6 +70,11 @@ export class GameState {
         this.spawnInterval = 1500;
         this.difficultyLevel = 1;
         this.keys = new Set();
+        
+        // Reset player position
+        const playerWidth = 150;
+        this.playerX = (gameWidth - playerWidth) / 2;
+        this.playerY = 500;
         
         // Reset scoreboard
         this.updateScoreBoard();

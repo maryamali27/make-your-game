@@ -1,6 +1,6 @@
 import { levelUp } from './audio.js';
 
-export class ContainerManager {
+export class ContainerManager { // item containers
     constructor() {
         this.containers = [
             { type: 'shrimp', current: 0, required: 5, color: '#ff0000', stack: [], isMaxed: false },

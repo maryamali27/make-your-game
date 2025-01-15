@@ -29,7 +29,7 @@ class GameInitializer {
     }
 
     static initialize() {
-        // Preload game assets
+        // Preload game assets- audio and images
         this.preloadAssets();
         this.initializeAudio();
 

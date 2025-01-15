@@ -2,7 +2,7 @@ import { openMenu } from './audio.js';
 
 export class UI {
     constructor(game) {
-        this.game = game;  // Store reference to game instance
+        this.game = game; 
         this.tutorial = document.getElementById('tutorial');
         this.pauseMenu = document.getElementById('pause-menu');
         this.gameOver = document.getElementById('game-over');
